@@ -1,0 +1,55 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:Tajawal,sans-serif;font-weight:500;background:radial-gradient(circle at 50% 45%,#1f7a72,#0e3b43 75%);color:#fff8e7;height:100dvh;overflow:hidden}
+h1{font:3rem Lalezar,sans-serif;text-align:center}
+button,input{font:800 1rem Tajawal,sans-serif;border:3px solid #17141f;border-radius:12px;padding:10px 14px}
+button{background:#ffb020;color:#17141f;cursor:pointer;box-shadow:0 3px 0 #17141f}
+button:disabled{opacity:.4}
+.panel{max-width:340px;margin:auto;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:20px;text-align:center}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px}
+.seat{text-align:center}
+.buddy{position:relative;width:min(130px,18vh);margin:auto}
+.buddy>img:first-child{width:100%;display:block}
+.face{position:absolute;left:20%;top:23%;width:53%;height:30%;object-fit:contain}
+.buddy.small{width:62px}
+q{position:absolute;bottom:90%;right:50%;width:max-content;max-width:180px;background:#fff;color:#17141f;border-radius:12px;padding:6px 10px;z-index:3}
+q:empty{display:none}
+#oppB q{bottom:auto;top:0;right:90%}
+#oppCards{direction:ltr;height:34px}
+#oppCards i{display:inline-block;width:20px;height:30px;margin-left:-8px;background:url(img/cards/back.png) center/100% 100%;border-radius:4px}
+#center{display:flex;gap:24px}
+.card{flex:none;width:68px;height:107px;border:0;border-radius:8px;padding:0;background:center/100% 100% no-repeat;box-shadow:0 3px 8px #0007}
+.r{--c:#e5383b;background:var(--c)}.y{--c:#e9a800;background:var(--c)}.g{--c:#2a9d4b;background:var(--c)}.b{--c:#2877d8;background:var(--c)}
+.back{background-image:url(img/cards/back.png)}
+#pile{padding:6px;border-radius:18px;border:5px solid var(--now)}
+#pile .card{animation:drop .3s}
+#hand{direction:ltr;display:flex;gap:4px;width:100%;overflow-x:auto;padding:18px 6px 8px;justify-content:safe center}
+#hand .card:disabled{opacity:1;filter:brightness(.55)}
+#hand .card.ok{transform:translateY(-12px)}
+#hand .new{animation:in .4s}
+@keyframes drop{from{transform:translateY(-60px) rotate(-20deg) scale(1.3)}}
+@keyframes in{from{transform:translateY(-35vh);opacity:0}}
+#actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+#timer{width:min(320px,80%);height:8px;background:#0005;border-radius:4px}
+#timer i{display:block;height:100%;background:#ffb020;border-radius:4px}
+.sheet{position:fixed;bottom:0;inset-inline:0;max-width:420px;margin:auto;background:#17141f;border-radius:18px 18px 0 0;padding:10px;z-index:5}
+#faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#faces button{background:#fff;padding:4px;height:60px}
+#faces img{width:100%;height:100%;object-fit:contain}
+#log{height:30vh;overflow-y:auto;margin-bottom:8px}
+#say{display:flex;gap:6px}#say input{flex:1;min-width:0}
+.over{position:fixed;inset:0;background:#000b;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;z-index:8}
+.over h1{width:100%}#colors button{width:40%;height:100px;color:#fff}
+#splash{position:fixed;inset:0;margin:auto;width:min(80vw,460px);z-index:9;animation:pop .35s;pointer-events:none}
+@keyframes pop{from{transform:scale(0)}}
+#toast{position:fixed;top:10px;inset-inline:0;margin:auto;width:fit-content;background:#fff;color:#17141f;padding:8px 16px;border-radius:12px;z-index:10}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+select{font:800 1rem Tajawal;padding:10px;border-radius:12px}
+#rules{display:grid;gap:4px;text-align:right}
+#lobby{overflow-y:auto;justify-content:safe center}
+#rule{font:1.2rem Lalezar;background:#fff8e7;color:#17141f;border-radius:10px;padding:2px 12px;text-align:center}
+#mic{position:fixed;top:8px;left:8px;z-index:6;font-size:.8rem;padding:6px 8px}
+#rules{grid-template-columns:1fr 1fr;font-size:.8rem}
+#lobby label{text-align:right}
+#hand.blind .card{background-image:url(img/cards/back.png)!important}
+#hand.upside .card{rotate:180deg}

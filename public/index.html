@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورق الأصحاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<section id="home" class="panel"><h1>ورق الأصحاب</h1>
+<input id="name" maxlength="12" placeholder="اسمك">
+<button id="create">أنشئ غرفة</button>
+<input id="code" maxlength="4" placeholder="رمز الغرفة">
+<button id="join">ادخل الغرفة</button></section>
+<section id="lobby" class="panel" hidden><h1 id="roomCode"></h1><p id="wait"></p>
+<select id="mode"><option value="normal">طور عادي</option><option value="random">قوانين عشوائية كل 5 ثواني</option></select>
+<label><input type="checkbox" id="seven"> ورقة 7 تبدّل الأيدي</label><label><input type="checkbox" id="stack"> تكديس +2 و+4</label><div id="rules"></div><button id="copy">انسخ رابط الدعوة</button><button id="start">ابدأ اللعبة</button></section>
+<main id="table" hidden>
+<div class="seat"><div class="buddy" id="oppB"><img src="img/body.png" alt=""><img class="face" alt=""><q></q></div><b id="oppName"></b><div id="oppCards"></div></div>
+<p id="rule" hidden></p><div id="center"><button id="deck" class="card back" aria-label="اسحب"></button><div id="pile"></div></div>
+<p id="status"></p><div id="timer"><i></i></div>
+<div id="actions"><div class="buddy small" id="meB"><img src="img/body.png" alt=""><img class="face" alt=""><q></q></div>
+<button id="uno">أونو!</button><button id="catch">امسكه!</button><button id="pass">مرّر</button>
+<button id="facesBtn">تعابير</button><button id="chatBtn">الشات</button></div>
+<div id="hand"></div></main>
+<div id="faces" class="sheet" hidden></div>
+<div id="chat" class="sheet" hidden><div id="log"></div><form id="say"><input id="msg" maxlength="150" placeholder="اكتب رسالة" autocomplete="off"><button>أرسل</button></form></div>
+<div id="colors" class="over" hidden><button class="r">أحمر</button><button class="y">أصفر</button><button class="g">أخضر</button><button class="b">أزرق</button></div>
+<div id="swap" class="over" hidden><h1>تبدّل الأيدي؟</h1><button id="yes">بدّل</button><button id="no">لا، خلّيها</button></div>
+<div id="win" class="over" hidden><h1></h1><button id="again">العب مرة ثانية</button></div>
+<button id="mic">شغّل المايك</button><audio id="voice" autoplay></audio><img id="splash" alt="" hidden><div id="toast" hidden></div>
+<script src="/socket.io/socket.io.js"></script><script src="client.js"></script><script src="voice.js"></script></body></html>
